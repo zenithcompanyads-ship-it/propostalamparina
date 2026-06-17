@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Lamparina: tráfego pago para o lançamento Lumen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine: #2C1130;
+    --wine-deep: #1C0A1F;
+    --wine-card: #3E1C3D;
+    --terracotta: #C9521E;
+    --terracotta-soft: #E08A4B;
+    --cream: #F3E2BD;
+    --cream-pale: #FBF5E6;
+    --gold: #D8A235;
+    --forest: #36492F;
+    --ink: #20101F;
+    --line: rgba(243,226,189,0.16);
+    --line-dark: rgba(32,16,31,0.12);
+    --shadow: 0 24px 60px -28px rgba(28,10,31,0.55);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--cream-pale);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  h1,h2,h3,h4{ font-family:'Fraunces', serif; margin:0; font-weight:600; letter-spacing:-0.01em; }
+  p{ margin:0; }
+  .italic{ font-style:italic; font-weight:400; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+
+  /* ---------- progress + meta strip ---------- */
+  #progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg, var(--terracotta), var(--gold));
+    z-index:60; transition:width 0.1s linear;
+  }
+  .meta-strip{
+    position:fixed; top:3px; left:0; right:0; z-index:55;
+    background:var(--wine-deep);
+    color:var(--cream);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.06em;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:9px 26px;
+    border-bottom:1px solid rgba(243,226,189,0.12);
+    opacity:0; transform:translateY(-100%);
+    transition:opacity 0.4s ease, transform 0.4s ease;
+  }
+  .meta-strip.show{ opacity:1; transform:translateY(0); }
+  .meta-strip span.dim{ opacity:0.55; }
+  @media (max-width:640px){
+    .meta-strip{ font-size:0.6rem; padding:8px 16px; }
+    .meta-strip .hide-mobile{ display:none; }
+  }
+
+  section{ position:relative; padding:88px 8vw; overflow:hidden; }
+  @media (max-width:880px){ section{ padding:64px 6vw; } }
+
+  .wrap{ max-width:1080px; margin:0 auto; }
+  .wrap-narrow{ max-width:760px; margin:0 auto; }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(circle at 78% 18%, rgba(201,82,30,0.35), transparent 55%), var(--wine);
+    color:var(--cream);
+    padding:140px 8vw 100px;
+    min-height:92vh;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; top:-180px; right:-180px;
+    width:560px; height:560px; border-radius:50%;
+    background:
+      repeating-conic-gradient(from 0deg, transparent 0deg 9deg, rgba(201,82,30,0.35) 9deg 11deg);
+    opacity:0.6;
+  }
+  .hero::after{
+    content:'';
+    position:absolute; top:-180px; right:-180px;
+    width:560px; height:560px; border-radius:50%;
+    border:1.5px solid rgba(243,226,189,0.18);
+  }
+  .hero-eyebrow{ color:var(--terracotta-soft); margin-bottom:28px; }
+  .hero h1{
+    font-size:clamp(2.4rem, 5.6vw, 4.6rem);
+    line-height:1.04;
+    max-width:18ch;
+    color:var(--cream-pale);
+  }
+  .hero h1 em{ font-style:italic; color:var(--terracotta-soft); font-weight:500; }
+  .hero-sub{
+    margin-top:30px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.05rem, 1.6vw, 1.35rem);
+    max-width:42ch;
+    color:rgba(243,226,189,0.86);
+  }
+  .hero-meta{
+    margin-top:64px;
+    display:flex; flex-wrap:wrap; gap:36px;
+    border-top:1px solid rgba(243,226,189,0.18);
+    padding-top:26px;
+    max-width:640px;
+  }
+  .hero-meta div{ display:flex; flex-direction:column; gap:6px; }
+  .hero-meta .label{ font-family:'JetBrains Mono', monospace; font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(243,226,189,0.5); }
+  .hero-meta .value{ font-size:0.95rem; font-weight:600; color:var(--cream); }
+
+  /* ---------- LETTER ---------- */
+  .letter{ background:var(--cream-pale); }
+  .letter .eyebrow{ color:var(--terracotta); }
+  .letter h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-top:18px; color:var(--ink); max-width:24ch; }
+  .letter-body{ margin-top:32px; display:grid; grid-template-columns:0.9fr 1.6fr; gap:56px; }
+  .letter-stats{ display:flex; flex-direction:column; gap:26px; }
+  .stat{ border-left:3px solid var(--terracotta); padding-left:16px; }
+  .stat .num{ font-family:'Fraunces', serif; font-size:2rem; font-weight:600; color:var(--wine); display:block; }
+  .stat .lab{ font-size:0.82rem; color:rgba(32,16,31,0.62); }
+  .letter-text p{ font-size:1.08rem; color:rgba(32,16,31,0.86); margin-bottom:20px; }
+  .letter-text p:last-child{ margin-bottom:0; }
+  .letter-text strong{ color:var(--wine); }
+  @media (max-width:880px){ .letter-body{ grid-template-columns:1fr; gap:34px; } .letter-stats{ flex-direction:row; flex-wrap:wrap; } .stat{ flex:1 1 140px; } }
+
+  /* ---------- DIAGNOSIS ---------- */
+  .diagnosis{ background:var(--wine); color:var(--cream); }
+  .diagnosis .eyebrow{ color:var(--terracotta-soft); }
+  .diagnosis h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-top:18px; max-width:26ch; color:var(--cream-pale); }
+  .diag-grid{ margin-top:48px; display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  @media (max-width:880px){ .diag-grid{ grid-template-columns:1fr; } }
+  .diag-card{
+    background:var(--wine-card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:30px 28px;
+  }
+  .diag-card .tag{ font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); }
+  .diag-card h3{ font-size:1.18rem; margin-top:12px; color:var(--cream-pale); font-weight:600; }
+  .diag-card p{ margin-top:12px; font-size:0.95rem; color:rgba(243,226,189,0.78); }
+
+  /* ---------- STRATEGY ---------- */
+  .strategy{ background:var(--cream-pale); }
+  .strategy .eyebrow{ color:var(--terracotta); }
+  .strategy h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-top:18px; max-width:26ch; }
+  .layers{ margin-top:50px; display:flex; flex-direction:column; gap:0; }
+  .layer{
+    display:grid; grid-template-columns:120px 1fr;
+    gap:28px;
+    padding:34px 0;
+    border-top:1px solid var(--line-dark);
+  }
+  .layer:last-child{ border-bottom:1px solid var(--line-dark); }
+  .layer-mark{ display:flex; flex-direction:column; gap:6px; }
+  .layer-mark .dot{ width:14px; height:14px; border-radius:50%; }
+  .layer-mark .word{ font-family:'JetBrains Mono',monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:rgba(32,16,31,0.55); margin-top:4px; }
+  .layer h3{ font-size:1.35rem; color:var(--wine); margin-bottom:8px; }
+  .layer p{ color:rgba(32,16,31,0.82); max-width:62ch; }
+  .layer .channels{ margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; }
+  .chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem; letter-spacing:0.04em;
+    background:rgba(44,17,48,0.06);
+    border:1px solid rgba(44,17,48,0.14);
+    color:var(--wine);
+    padding:5px 11px; border-radius:30px;
+  }
+  @media (max-width:640px){ .layer{ grid-template-columns:1fr; } }
+
+  /* ---------- FUNNEL / SIGNATURE RING ---------- */
+  .funnel{ background:var(--wine); color:var(--cream); }
+  .funnel .eyebrow{ color:var(--terracotta-soft); }
+  .funnel h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-top:18px; max-width:26ch; color:var(--cream-pale); }
+  .funnel-body{ margin-top:54px; display:grid; grid-template-columns:380px 1fr; gap:60px; align-items:center; }
+  @media (max-width:920px){ .funnel-body{ grid-template-columns:1fr; gap:46px; justify-items:center; } }
+
+  .ring-wrap{ position:relative; width:340px; height:340px; flex-shrink:0; }
+  .ring{
+    position:absolute; inset:0; border-radius:50%;
+    background:conic-gradient(from -90deg,
+      var(--terracotta) 0deg 120deg,
+      var(--gold) 120deg 230deg,
+      var(--forest) 230deg 360deg);
+    box-shadow: inset 0 0 0 1px rgba(243,226,189,0.18);
+  }
+  .ring-inner{
+    position:absolute; inset:42px; border-radius:50%;
+    background:var(--wine);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; flex-direction:column; gap:4px;
+    box-shadow: inset 0 0 0 1px rgba(243,226,189,0.14);
+  }
+  .ring-inner .ring-word{ font-family:'Fraunces', serif; font-style:italic; font-size:1rem; color:var(--cream); }
+  .ring-inner .ring-small{ font-family:'JetBrains Mono',monospace; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(243,226,189,0.55); }
+  .marker{
+    position:absolute; top:9%; left:22%;
+    display:flex; align-items:center; gap:8px;
+  }
+  .marker .pin{
+    width:11px; height:11px; border-radius:50%;
+    background:var(--cream-pale);
+    box-shadow:0 0 0 4px rgba(243,226,189,0.18);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  .marker .pin-label{
+    font-family:'JetBrains Mono',monospace; font-size:0.62rem; letter-spacing:0.06em;
+    background:var(--ink); color:var(--cream-pale);
+    padding:4px 8px; border-radius:3px; white-space:nowrap;
+  }
+  @keyframes pulse{ 0%,100%{ transform:scale(1); opacity:1; } 50%{ transform:scale(1.5); opacity:0.7; } }
+
+  .phases{ display:flex; flex-direction:column; gap:26px; }
+  .phase{ display:flex; gap:18px; align-items:flex-start; }
+  .phase .swatch{ width:13px; height:13px; border-radius:50%; margin-top:6px; flex-shrink:0; }
+  .phase h4{ font-size:1.1rem; color:var(--cream-pale); font-weight:600; }
+  .phase .when{ font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.06em; color:var(--terracotta-soft); text-transform:uppercase; margin-top:4px; display:block; }
+  .phase p{ margin-top:8px; font-size:0.93rem; color:rgba(243,226,189,0.78); max-width:46ch; }
+
+  /* ---------- INVESTMENT ---------- */
+  .investment{ background:var(--cream-pale); }
+  .investment .eyebrow{ color:var(--terracotta); }
+  .investment h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-top:18px; max-width:30ch; }
+  .investment .note{ margin-top:16px; font-size:0.95rem; color:rgba(32,16,31,0.62); max-width:60ch; }
+  .tiers{ margin-top:48px; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:980px){ .tiers{ grid-template-columns:1fr; } }
+  .tier{
+    background:var(--cream);
+    border-radius:6px;
+    padding:34px 28px;
+    border:1px solid rgba(44,17,48,0.1);
+    display:flex; flex-direction:column;
+  }
+  .tier.featured{
+    background:var(--wine);
+    color:var(--cream);
+    box-shadow:var(--shadow);
+    transform:translateY(-8px);
+  }
+  .tier .tier-tag{ font-family:'JetBrains Mono',monospace; font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--terracotta); }
+  .tier.featured .tier-tag{ color:var(--gold); }
+  .tier h3{ font-size:1.5rem; margin-top:10px; color:var(--wine); }
+  .tier.featured h3{ color:var(--cream-pale); }
+  .tier .price{ margin-top:18px; font-family:'Fraunces',serif; font-size:1.5rem; font-weight:600; color:var(--terracotta); }
+  .tier.featured .price{ color:var(--terracotta-soft); }
+  .tier .price .small{ font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:500; display:block; color:rgba(32,16,31,0.55); margin-top:4px; }
+  .tier.featured .price .small{ color:rgba(243,226,189,0.6); }
+  .tier ul{ list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:13px; flex-grow:1; }
+  .tier li{ font-size:0.9rem; padding-left:20px; position:relative; color:rgba(32,16,31,0.8); }
+  .tier.featured li{ color:rgba(243,226,189,0.85); }
+  .tier li::before{ content:'+'; position:absolute; left:0; color:var(--terracotta); font-weight:700; }
+  .tier.featured li::before{ color:var(--gold); }
+
+  /* ---------- METRICS ---------- */
+  .metrics{ background:var(--wine); color:var(--cream); }
+  .metrics .eyebrow{ color:var(--terracotta-soft); }
+  .metrics h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-top:18px; max-width:28ch; color:var(--cream-pale); }
+  .metric-table{ margin-top:48px; border-top:1px solid var(--line); }
+  .metric-row{ display:grid; grid-template-columns:200px 1fr; gap:24px; padding:22px 0; border-bottom:1px solid var(--line); }
+  @media (max-width:700px){ .metric-row{ grid-template-columns:1fr; gap:8px; } }
+  .metric-row .mname{ font-family:'JetBrains Mono',monospace; font-size:0.85rem; font-weight:600; color:var(--gold); }
+  .metric-row p{ color:rgba(243,226,189,0.82); font-size:0.95rem; }
+
+  /* ---------- WHY US ---------- */
+  .whyus{ background:var(--cream-pale); }
+  .whyus .eyebrow{ color:var(--terracotta); }
+  .whyus h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-top:18px; max-width:26ch; }
+  .why-grid{ margin-top:46px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  @media (max-width:880px){ .why-grid{ grid-template-columns:1fr; } }
+  .why-card{ padding-top:22px; border-top:3px solid var(--terracotta); }
+  .why-card h4{ font-size:1.08rem; color:var(--wine); margin-bottom:10px; }
+  .why-card p{ font-size:0.93rem; color:rgba(32,16,31,0.78); }
+
+  /* ---------- NEXT STEPS ---------- */
+  .next{ background:var(--wine); color:var(--cream); }
+  .next .eyebrow{ color:var(--terracotta-soft); }
+  .next h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-top:18px; max-width:28ch; color:var(--cream-pale); }
+  .steps{ margin-top:46px; display:flex; flex-direction:column; gap:0; }
+  .step{ display:grid; grid-template-columns:64px 1fr; gap:22px; padding:26px 0; border-top:1px solid var(--line); }
+  .step:last-child{ border-bottom:1px solid var(--line); }
+  .step .sn{ font-family:'Fraunces',serif; font-style:italic; font-size:1.6rem; color:var(--terracotta-soft); }
+  .step h4{ font-size:1.1rem; color:var(--cream-pale); margin-bottom:6px; }
+  .step p{ font-size:0.93rem; color:rgba(243,226,189,0.78); max-width:58ch; }
+  @media (max-width:600px){ .step{ grid-template-columns:1fr; gap:6px; } }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--wine-deep);
+    color:rgba(243,226,189,0.7);
+    padding:54px 8vw 40px;
+  }
+  footer .foot-top{ display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; padding-bottom:30px; border-bottom:1px solid rgba(243,226,189,0.12); }
+  footer .foot-brand{ font-family:'Fraunces',serif; font-style:italic; font-size:1.3rem; color:var(--cream-pale); }
+  footer .foot-contact{ font-family:'JetBrains Mono',monospace; font-size:0.78rem; line-height:1.9; color:rgba(243,226,189,0.6); }
+  footer .foot-bottom{ margin-top:24px; font-size:0.78rem; color:rgba(243,226,189,0.42); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  footer .placeholder{ color:var(--gold); }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="meta-strip" id="metaStrip">
+  <span>LAMPARINA <span class="dim">×</span> [Nome da sua agência]</span>
+  <span class="hide-mobile dim">Proposta de gestão de tráfego pago, lançamento Lumen, agosto</span>
+  <span class="dim">17 jun 2026</span>
+</div>
+
+<header class="hero">
+  <p class="eyebrow hero-eyebrow">Proposta comercial &middot; gestão de tráfego pago</p>
+  <h1>Transformar quem já segue a Lamparina em quem se <em>matricula</em> na Lumen.</h1>
+  <p class="hero-sub">Uma proposta de mídia paga desenhada em volta do lançamento de agosto, escrita na mesma régua editorial que vocês já usam para falar de sustentabilidade.</p>
+  <div class="hero-meta">
+    <div>
+      <span class="label">Preparada para</span>
+      <span class="value">Lamparina, Consultoria de Comunicação e Sustentabilidade</span>
+    </div>
+    <div>
+      <span class="label">Data de envio</span>
+      <span class="value">17 de junho de 2026</span>
+    </div>
+    <div>
+      <span class="label">Validade da proposta</span>
+      <span class="value">15 dias corridos</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="letter">
+    <div class="wrap">
+      <p class="eyebrow reveal">Carta de abertura</p>
+      <h2 class="reveal">Não chegamos aqui de fora, chegamos lendo o feed.</h2>
+      <div class="letter-body">
+        <div class="letter-stats reveal">
+          <div class="stat"><span class="num">881</span><span class="lab">posts publicados, construindo um arquivo editorial sobre sustentabilidade e negócios</span></div>
+          <div class="stat"><span class="num">1.399</span><span class="lab">seguidores que escolheram acompanhar esse conteúdo de perto</span></div>
+          <div class="stat"><span class="num">R$325</span><span class="lab">ticket já validado na turma de Competências Digitais e Aprendizados com IA</span></div>
+        </div>
+        <div class="letter-text reveal">
+          <p>Antes de falar de verba e de criativo, vale dizer o que nos chamou atenção: a Lamparina já construiu uma audiência que entende do assunto. Os destaques do perfil (Clientes, Diálogos, Mídia, Quem somos) mostram um trabalho de reputação que a maioria das consultorias de sustentabilidade ainda não tem.</p>
+          <p>O que falta não é conteúdo, é <strong>distribuição com intenção</strong>. Com a turma de agosto da Lumen se aproximando, essa proposta organiza como o tráfego pago pode pegar essa audiência qualificada e conduzi la, com cuidado, até a inscrição.</p>
+          <p>O que vem a seguir é o diagnóstico que fizemos olhando o perfil, a estratégia de mídia recomendada, o funil até agosto, os valores de investimento e os indicadores que vamos acompanhar juntos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="diagnosis">
+    <div class="wrap">
+      <p class="eyebrow reveal">O que vimos no perfil</p>
+      <h2 class="reveal">Quatro pontos de partida para a campanha</h2>
+      <div class="diag-grid">
+        <div class="diag-card reveal">
+          <p class="tag">Audiência</p>
+          <h3>Já é uma audiência B2B qualificada</h3>
+          <p>A bio fala direto com empresas e o destaque Clientes funciona como prova social pronta. Quem chega ao perfil já entende por que está ali, o trabalho de educar o mercado já foi feito pelo conteúdo organico.</p>
+        </div>
+        <div class="diag-card reveal">
+          <p class="tag">Oferta</p>
+          <h3>A Lumen já vende, mas depende do alcance organico</h3>
+          <p>O curso de Competências Digitais e Aprendizados com IA saiu de R$650 por R$325, prova de que a oferta converte. O limite hoje é quantas pessoas qualificadas o feed e os stories conseguem alcançar sozinhos.</p>
+        </div>
+        <div class="diag-card reveal">
+          <p class="tag">Linguagem</p>
+          <h3>O tom é editorial, não promocional</h3>
+          <p>Peças como "Campo, bola e CO2" e "Não existe negócio saudável em um planeta em colapso" são opinião, não oferta. Um anúncio com cara de anúncio genérico vai destoar dessa régua e perder credibilidade com essa audiência.</p>
+        </div>
+        <div class="diag-card reveal">
+          <p class="tag">Reputação</p>
+          <h3>Mídia e Diálogos são um ativo ainda fora do funil</h3>
+          <p>Presença em veículos e parcerias aparece nos destaques, mas raramente entra como criativo de campanha. Depoimento e citação de imprensa pesam mais que qualquer chamada de venda direta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strategy">
+    <div class="wrap">
+      <p class="eyebrow reveal">Estratégia de mídia</p>
+      <h2 class="reveal">Três camadas, do alcance até a matrícula</h2>
+      <div class="layers">
+        <div class="layer reveal">
+          <div class="layer-mark"><span class="dot" style="background:var(--terracotta)"></span><span class="word">Camada 1</span></div>
+          <div>
+            <h3>Atrair</h3>
+            <p>Ampliar o alcance qualificado antes da virada de agosto, usando o mesmo formato editorial que já funciona no organico: cartões informativos, bastidores e citações de Diálogos, sem cara de oferta.</p>
+            <div class="channels">
+              <span class="chip">Meta Ads · feed e stories</span>
+              <span class="chip">Google Performance Max</span>
+              <span class="chip">LinkedIn Ads · decisores de ESG</span>
+            </div>
+          </div>
+        </div>
+        <div class="layer reveal">
+          <div class="layer-mark"><span class="dot" style="background:var(--gold)"></span><span class="word">Camada 2</span></div>
+          <div>
+            <h3>Nutrir</h3>
+            <p>Aquecer quem clicou mas não se inscreveu, com prova social real: depoimento de cliente, recorte de imprensa, bastidor de aula. Um material gratuito de entrada (ex: um guia curto inspirado nos cartões "Vem entender") capta contato para a sequência de nutrição.</p>
+            <div class="channels">
+              <span class="chip">Remarketing dinâmico</span>
+              <span class="chip">Captação de leads</span>
+              <span class="chip">Sequência por e-mail e WhatsApp</span>
+            </div>
+          </div>
+        </div>
+        <div class="layer reveal">
+          <div class="layer-mark"><span class="dot" style="background:var(--forest)"></span><span class="word">Camada 3</span></div>
+          <div>
+            <h3>Converter</h3>
+            <p>Empurrar a decisão na semana de abertura de turma, com busca de marca, remarketing para quem visitou a página de inscrição e urgência real (vagas limitadas, preço de lançamento), sem gatilho vazio.</p>
+            <div class="channels">
+              <span class="chip">Google Search de marca</span>
+              <span class="chip">Conversão Meta Ads</span>
+              <span class="chip">Remarketing de página de inscrição</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="funnel">
+    <div class="wrap">
+      <p class="eyebrow reveal">Linha do tempo até agosto</p>
+      <h2 class="reveal">O funil de lançamento da turma de agosto</h2>
+      <div class="funnel-body">
+        <div class="ring-wrap reveal">
+          <div class="ring"></div>
+          <div class="marker">
+            <span class="pin"></span>
+            <span class="pin-label">hoje, 17 jun</span>
+          </div>
+          <div class="ring-inner">
+            <span class="ring-word">Lumen</span>
+            <span class="ring-small">turma de agosto</span>
+          </div>
+        </div>
+        <div class="phases reveal">
+          <div class="phase">
+            <span class="swatch" style="background:var(--terracotta)"></span>
+            <div>
+              <h4>Despertar</h4>
+              <span class="when">Meados de junho a final de julho</span>
+              <p>Aquecimento de audiência e captação de lista, com mídia paga ampliando o alcance do conteúdo editorial e do material gratuito de entrada.</p>
+            </div>
+          </div>
+          <div class="phase">
+            <span class="swatch" style="background:var(--gold)"></span>
+            <div>
+              <h4>Lançamento</h4>
+              <span class="when">Final de julho a agosto</span>
+              <p>Carrinho aberto, campanha de conversão, remarketing intenso e prova social no auge, no ritmo da inscrição da turma.</p>
+            </div>
+          </div>
+          <div class="phase">
+            <span class="swatch" style="background:var(--forest)"></span>
+            <div>
+              <h4>Acompanhamento</h4>
+              <span class="when">Agosto a setembro</span>
+              <p>Nutrição de quem se inscreveu, captação de depoimentos da primeira turma e preparação da base para a próxima oferta da Lumen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="investment">
+    <div class="wrap">
+      <p class="eyebrow reveal">Investimento</p>
+      <h2 class="reveal">Três formas de organizar a verba para agosto</h2>
+      <p class="note reveal">Os valores abaixo são uma referência inicial de planejamento. Verba de mídia e taxa de gestão são definidas com precisão depois da reunião de briefing, junto com a meta real de matrículas da turma.</p>
+      <div class="tiers">
+        <div class="tier reveal">
+          <p class="tier-tag">Essencial</p>
+          <h3>Aquecimento</h3>
+          <div class="price">R$ 1.800<span class="small">taxa de gestão por mês, verba de mídia recomendada de R$ 3.000 a R$ 5.000</span></div>
+          <ul>
+            <li>Meta Ads em uma campanha ativa</li>
+            <li>Criativos no padrão editorial Lamparina</li>
+            <li>Remarketing simples para quem clicou</li>
+            <li>Relatório quinzenal de desempenho</li>
+          </ul>
+        </div>
+        <div class="tier featured reveal">
+          <p class="tier-tag">Estratégico, recomendado</p>
+          <h3>Funil completo</h3>
+          <div class="price">R$ 2.800<span class="small">taxa de gestão por mês, verba de mídia recomendada de R$ 6.000 a R$ 10.000</span></div>
+          <ul>
+            <li>Meta Ads e Google Ads em conjunto</li>
+            <li>As três camadas, atrair, nutrir e converter</li>
+            <li>Testes A/B de criativo e de página de inscrição</li>
+            <li>Relatório semanal e call quinzenal de alinhamento</li>
+          </ul>
+        </div>
+        <div class="tier reveal">
+          <p class="tier-tag">Imersão</p>
+          <h3>Camada estendida</h3>
+          <div class="price">R$ 4.200<span class="small">taxa de gestão por mês, verba de mídia recomendada a partir de R$ 12.000</span></div>
+          <ul>
+            <li>Meta, Google e LinkedIn Ads para decisores de ESG</li>
+            <li>Copy de anúncio e página de inscrição sob medida</li>
+            <li>Automação de leads integrada a e-mail e WhatsApp</li>
+            <li>Relatório semanal e call semanal de acompanhamento</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics">
+    <div class="wrap">
+      <p class="eyebrow reveal">Indicadores</p>
+      <h2 class="reveal">O que vamos acompanhar juntos, semana a semana</h2>
+      <div class="metric-table">
+        <div class="metric-row reveal">
+          <p class="mname">CPL, custo por lead</p>
+          <p>Quanto custa cada pessoa interessada antes de chegar à inscrição. É o primeiro sinal de saúde da campanha.</p>
+        </div>
+        <div class="metric-row reveal">
+          <p class="mname">Lead para matrícula</p>
+          <p>A taxa que mostra se a camada de nutrição está fazendo o trabalho certo entre o primeiro clique e a decisão final.</p>
+        </div>
+        <div class="metric-row reveal">
+          <p class="mname">CPA, custo por matrícula</p>
+          <p>O número que decide se a campanha se paga. É a métrica que conversa direto com o resultado financeiro da turma.</p>
+        </div>
+        <div class="metric-row reveal">
+          <p class="mname">ROAS</p>
+          <p>Retorno direto sobre o que foi investido em mídia, calculado em cima da receita gerada pelas matrículas pagas.</p>
+        </div>
+        <div class="metric-row reveal">
+          <p class="mname">CTR e frequência</p>
+          <p>Sinal de fadiga de criativo antes que ele aconteça, para trocar a peça no tempo certo e não perder ritmo no funil.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="whyus">
+    <div class="wrap">
+      <p class="eyebrow reveal">Por que essa parceria funciona</p>
+      <h2 class="reveal">Performance que não traduz para genérico</h2>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <h4>Relatório que conversa com quem não é de mídia</h4>
+          <p>Sem jargão de plataforma. Cada relatório explica o número em linguagem de negócio, pensado para ser lido por quem decide, não só por quem anuncia.</p>
+        </div>
+        <div class="why-card reveal">
+          <h4>Criativo na régua editorial da Lamparina</h4>
+          <p>Nenhum anúncio genérico de curso online. Toda peça paga nasce olhando o que já funciona no feed, no tom e na cor que a marca já construiu.</p>
+        </div>
+        <div class="why-card reveal">
+          <h4>Verba tratada como vaga preenchida</h4>
+          <p>O que importa não é alcance bonito, é matrícula confirmada. A verba é redistribuída em tempo real para onde a turma de agosto está, de fato, sendo preenchida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <p class="eyebrow reveal">Próximos passos</p>
+      <h2 class="reveal">Como começamos, na prática</h2>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="sn">um</span>
+          <div>
+            <h4>Reunião de briefing, até 30 minutos</h4>
+            <p>Confirmar verba disponível, oferta final da turma de agosto, materiais já existentes e a meta de matrículas que faz sentido para esse lançamento.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="sn">dois</span>
+          <div>
+            <h4>Validação do funil e do calendário de criativos</h4>
+            <p>Ajuste fino das três camadas, das peças visuais e do material gratuito de entrada junto com o time Lamparina, antes de qualquer veiculação.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="sn">três</span>
+          <div>
+            <h4>Configuração das contas e início da fase Despertar</h4>
+            <p>Estrutura de pixel, integrações de lead e primeiras campanhas no ar, já dentro da janela de aquecimento até a virada de agosto.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-top">
+    <span class="foot-brand">Lamparina &times; Lumen, agosto</span>
+    <div class="foot-contact">
+      <span class="placeholder">[Nome da agência ou consultor]</span><br>
+      <span class="placeholder">[e-mail de contato]</span><br>
+      <span class="placeholder">[telefone ou WhatsApp]</span>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>Proposta preparada especialmente para o time Lamparina, com validade de 15 dias corridos a partir de 17 de junho de 2026.</span>
+    <span>Avenida das Américas, 500, bloco 20, sala 236, Rio de Janeiro</span>
+  </div>
+</footer>
+
+<script>
+  // scroll progress + meta strip
+  const progress = document.getElementById('progress');
+  const metaStrip = document.getElementById('metaStrip');
+  function onScroll(){
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = pct + '%';
+    if(h.scrollTop > 80){ metaStrip.classList.add('show'); } else { metaStrip.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // reveal on view
+  const items = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold:0.12 });
+  items.forEach(it=>obs.observe(it));
+</script>
+
+</body>
+</html>
